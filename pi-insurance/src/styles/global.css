@@ -1,0 +1,296 @@
+@import "./tokens.css";
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Backstop: nothing may widen the page (phones zoom out to fit it).
+   clip, not hidden, so sticky positioning still works. */
+html, body { overflow-x: clip; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  color: var(--pi-900);
+  background: var(--c-white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg, video { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section { padding-block: clamp(72px, 9vw, 140px); position: relative; }
+
+/* ---------- Typography ---------- */
+.display, .h1, .h2, .h3 {
+  font-family: var(--font-primary);
+  font-weight: var(--weight-heading);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+.display { font-size: var(--size-display); letter-spacing: var(--track-display); }
+.h1 { font-size: var(--size-h1); letter-spacing: var(--track-h1); }
+.h2 { font-size: var(--size-h2); letter-spacing: var(--track-h2); }
+.h3 { font-size: var(--size-h3); letter-spacing: var(--track-h3); }
+.h4 {
+  font-family: var(--font-primary);
+  font-weight: var(--weight-h4);
+  font-size: var(--size-h4);
+  line-height: var(--lh-h4);
+  letter-spacing: var(--track-h4);
+}
+.body-lg { font-size: var(--size-body-large); }
+.body-sm { font-size: var(--size-body-sm); }
+
+/* ---------- Two-tone heading ----------
+   The documented PI pattern: a primary line for context, an accent
+   line for impact. Both colours come from the surface class, so the
+   pairing is always the approved one for that background. */
+.h-two-tone { color: var(--on-surface-heading); }
+.h-two-tone em {
+  font-style: normal;
+  /* Display-only tone: brighter than --on-surface-accent, which has to
+     stay readable at link and label sizes. */
+  color: var(--on-surface-accent-display);
+}
+.h-two-tone .line { display: block; }
+
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-surface-eyebrow);
+}
+/* Quarter disc + dot, sitting to the right of the text. The mark is
+   sized off the type so the lockup holds its proportions wherever
+   the eyebrow is used. */
+.eyebrow__mark {
+  height: 2.15em;
+  width: auto;
+  flex: none;
+  overflow: visible;
+}
+.eyebrow__disc,
+.eyebrow__dot {
+  transform-box: fill-box;
+  transform: scale(0);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.eyebrow__disc { transform-origin: 0% 100%; transition-delay: 140ms; }
+.eyebrow__dot { transform-origin: 50% 50%; transition-delay: 240ms; }
+
+[data-reveal].is-visible .eyebrow__disc,
+[data-reveal].is-visible .eyebrow__dot,
+.eyebrow[data-reveal].is-visible .eyebrow__disc,
+.eyebrow[data-reveal].is-visible .eyebrow__dot { transform: scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow__disc, .eyebrow__dot { transform: scale(1); transition: none; }
+}
+
+/* ---------- Primary CTA ----------
+   Figma button/CTA-primary-02, default -> hover, 800ms back easing.
+
+   Fill: a coral panel waits below the button, tilted -14deg. On hover it
+   rises, flattens to level and lightens to secondary-200, so the colour
+   arrives on an angle and settles flat. --cta-rest parks it just under
+   the edge, as in Figma, so it enters the moment it moves; at -14deg a
+   wider button lifts the tilted corner higher, so full-width buttons
+   park deeper (--cta-rest-wide).
+
+   Label: two copies stacked in a one-line clip window. The stack rolls
+   up 37px (one line + the 18px gap), so the white label leaves through
+   the top as the dark one arrives from below. Both copies are the same
+   text, so the button never changes size. */
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cta-pad-y) var(--cta-pad-x);
+  border: 0;
+  border-radius: var(--radius-cta);
+  background: var(--c-secondary-500);
+  font-family: var(--font-body);
+  font-size: var(--cta-font-size);
+  font-weight: var(--cta-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 146.5%;
+  height: 205%;
+  z-index: -1;
+  background-color: var(--cta-sweep-from);
+  transform: translate(-50%, -50%) translate(6.3%, var(--cta-rest, 103%)) rotate(var(--cta-sweep-angle)) scaleX(0.743);
+  transition: transform var(--dur-cta) var(--ease-cta),
+              background-color var(--dur-cta) var(--ease-cta);
+}
+.cta__label {
+  display: block;
+  height: 1.44em;          /* 23px window at 16px */
+  overflow: hidden;
+}
+.cta__roll {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125em;            /* 18px */
+  padding-top: 0.19em;     /* 3px: where Figma sets the label in its window */
+  transition: transform var(--dur-cta) var(--ease-cta);
+}
+.cta__roll > span { display: block; line-height: 1.21em; }
+.cta__label-base { color: var(--c-white); }
+.cta__label-hover { color: var(--cta-label-hover); }
+
+.cta:hover::before, .cta:focus-visible::before {
+  transform: translate(-50%, -50%) translate(0%, 0%) rotate(0deg) scaleX(1);
+  background-color: var(--cta-sweep-to);
+}
+.cta:hover .cta__roll, .cta:focus-visible .cta__roll {
+  transform: translateY(-2.335em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta::before, .cta__roll { transition-duration: 1ms; }
+}
+
+/* ---------- Secondary / ghost button ----------
+   Inherits its text colour from the surface rule. */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--cta-pad-y) 22px;
+  border-radius: var(--radius-cta);
+  border: 1.5px solid currentColor;
+  color: var(--on-surface-accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+.btn-ghost svg { transition: transform var(--dur-mid) var(--ease-out); }
+.btn-ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.btn-ghost:hover svg { transform: translate(3px, -3px); }
+
+/* ---------- Text link with travelling arrow ---------- */
+.link-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+  font-weight: 600;
+  color: var(--on-surface-accent);
+  cursor: pointer;
+  /* shrink-wrap so the rule spans label + arrow, not the parent box */
+  width: fit-content;
+  max-width: 100%;
+  align-self: start;
+  transition: color var(--dur-mid) var(--ease-out);
+}
+.link-arrow::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.link-arrow:hover, .link-arrow:focus-visible {
+  color: var(--on-surface-link-hover);
+}
+.link-arrow:hover::after, .link-arrow:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.link-arrow svg { transition: transform var(--dur-mid) var(--ease-out); }
+.link-arrow:hover svg, .link-arrow:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+
+/* ---------- Scroll reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+[data-reveal="scale"] { transform: translateY(26px) scale(0.96); }
+[data-reveal="scale"].is-visible { transform: none; }
+
+[data-reveal="left"] { transform: translateX(-30px); }
+[data-reveal="right"] { transform: translateX(30px); }
+[data-reveal="left"].is-visible,
+[data-reveal="right"].is-visible { transform: none; }
+/* On phones a sideways reveal parks content off the right edge until it
+   plays, which widens the page and makes mobile browsers zoom the whole
+   site out. Rise instead. */
+@media (max-width: 760px) {
+  [data-reveal="left"], [data-reveal="right"] { transform: translateY(26px); }
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible { outline: 2px solid var(--pi-500); outline-offset: 3px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; top: 8px; left: 8px; z-index: 200;
+  padding: 10px 16px; border-radius: var(--radius-cta);
+  background: var(--c-white); color: var(--pi-900);
+  font-weight: 700; transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  [data-parallax] { transform: none !important; }
+  .eyebrow::before { transform: scaleX(1) !important; }
+}
+
+/* Visually hidden, still read by screen readers (live regions, labels) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

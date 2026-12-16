@@ -1,0 +1,280 @@
+/* ============================================================
+   PI Insurance — Design Tokens
+   A sub-brand of Simple Insurance.
+
+   Primary PI scale pulled from Figma file RAMYl72ZGjXuliok58iQKF
+   (logo-final → "Primary PI · Brand colour tokens", 25 stops).
+   Neutrals, type scale, radii and motion are inherited from the
+   Simple Insurance system so the two brands stay a family.
+
+   Do not hand-edit colours here; re-export from Figma variables.
+   ============================================================ */
+
+:root {
+  /* ---- Primary PI (core brand blue) — token path color/primary-pi/{step} ---- */
+  --pi-10: #fafbff;
+  --pi-20: #f7f9ff;
+  --pi-30: #f5f7ff;
+  --pi-40: #f2f5ff;
+  --pi-50: #f0f3ff;
+  --pi-75: #e7ecff;
+  --pi-100: #dee6ff;
+  --pi-150: #d4ddff;
+  --pi-200: #c9d5ff;
+  --pi-250: #bccaff;
+  --pi-300: #aebfff;
+  --pi-350: #9eb1ff;
+  --pi-400: #8fa4ff;
+  --pi-450: #7f95fe;
+  --pi-500: #7287f5; /* CORE BRAND — 6.21:1 on dark ink, 3.23:1 on white */
+  --pi-550: #6478e4;
+  --pi-600: #5769d4;
+  --pi-650: #4c5cc0;
+  --pi-700: #424fad;
+  --pi-750: #384496;
+  --pi-800: #2f397f;
+  --pi-850: #262e69;
+  --pi-900: #1d2454;
+  --pi-950: #13193b;
+  --pi-1000: #0a0e24;
+
+  /* ---- Video header (Figma 1807:12441) ----
+     Values sit on the darkened video rather than on a surface, so they
+     are named for that job. */
+  /* Frame is 0.63. Measured over the whole clip, PI/500 "for your work"
+     then bottoms out at 2.91:1 where the man's head and the window sit
+     behind it; 0.66 holds it at 3.19:1 or better (AA large text) and is
+     visually the same. */
+  --hero-scrim: rgba(0, 0, 0, 0.66);
+  --hero-field-bg: rgba(0, 0, 0, 0.6);
+  --hero-field-line: #4a5173;
+  --hero-button-line: #535b7c;
+  --hero-placeholder: #858eac;
+
+  /* ---- Parent brand (Simple Insurance) ----
+     Used only where Simple is the one speaking: the "Arranged by"
+     panel and the hero broker card. Values are taken from the Simple
+     logo artwork, so the green matches the mark exactly. */
+  --simple-green: #59bf7a;
+  --simple-ink: #102317;
+
+  /* ---- Secondary (shared with Simple Insurance — the family tie) ---- */
+  --c-secondary-100: #fdf0ee;
+  --c-secondary-200: #fbcdc9;
+  --c-secondary-300: #ffa19a;
+  --c-secondary-400: #ff6f64;
+  --c-secondary-500: #e93224;
+  --c-secondary-600: #c52418;
+  --c-secondary-700: #9a1910;
+
+  /* ---- Neutral (inherited — cool blue-grey, NOT plain grey) ---- */
+  --c-neutral-100: #ebf4f5;
+  --c-neutral-200: #d4e7e9;
+  --c-neutral-300: #cbe2e5;
+  --c-neutral-400: #b0d7dc;
+  --c-neutral-500: #6a9ba7;
+  --c-neutral-600: #4e7d8a;
+  --c-neutral-700: #35606e;
+  --c-neutral-800: #1a2a39;
+  --c-neutral-900: #0d151d;
+  --c-neutral-1000: #05080b;
+  --c-white: #ffffff;
+
+  /* ---- Semantic surface roles ----
+     Set per section so headings/body/accent follow the documented
+     colour-usage rules without restating hex at every call site. */
+  --surface: var(--c-white);
+  --on-surface-heading: var(--pi-600);
+  --on-surface-accent: var(--pi-500);
+  --on-surface-body: var(--pi-900);
+  --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
+  --on-surface-card: var(--c-white);
+
+  /* ---- Type families (inherited) ---- */
+  --font-primary: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* ---- Type scale ---- */
+  --size-display: 88px;
+  --size-h1: 64px;
+  --size-h2: 48px;
+  --size-h3: 32px;
+  --size-h4: 24px;
+  --size-body-large: 18px;
+  --size-body: 16px;
+  --size-body-sm: 14px;
+
+  --track-display: -4px;
+  --track-h1: -3px;
+  --track-h2: -2px;
+  --track-h3: -1px;
+  --track-h4: -0.5px;
+
+  --lh-heading: 1.1;
+  --lh-h4: 1.3;
+  --lh-body: 1.5;
+
+  --weight-heading: 800; /* Manrope ExtraBold — display only */
+  --weight-h4: 700;
+
+  /* ---- Radius ---- */
+  --radius-cta: 8px;
+  --radius-nav: 12px;
+  --radius-md: 16px;  /* content cards */
+  --radius-lg: 20px;
+  --radius-card: 24px; /* feature cards */
+  --radius-xl: 48px;
+  --radius-full: 9999px;
+
+  /* ---- CTA spec ---- */
+  --cta-font-size: 16px;
+  --cta-weight: 700;
+  --cta-pad-x: 26px;
+  --cta-pad-y: 13.5px;  /* 23px label window + 27 = 50px, as drawn */
+
+  /* ---- Nav ---- */
+  --nav-link-size: 16px;
+  --nav-link-weight: 600;
+  --nav-gap: 26px;
+
+  /* ---- Layout ---- */
+  --container: 1280px;
+  --gutter: 32px;
+
+  /* ---- Motion (inherited) ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 240ms;
+  --dur-mid: 520ms;
+  --dur-slow: 900ms;
+
+  /* CTA hover — Figma button/CTA-primary-02, Smart animate, 800ms */
+  /* Figma's EASE_IN_AND_OUT_BACK, from the button/CTA-primary-02 hover
+     interaction: dips before it moves and overshoots before it settles. */
+  --ease-cta: cubic-bezier(0.7, -0.4, 0.4, 1.4);
+  --dur-cta: 800ms;
+  --cta-sweep-angle: -13.98deg;          /* rest tilt, flattens to 0 on hover */
+  --cta-sweep-from: var(--c-secondary-400);  /* coral leading edge */
+  --cta-sweep-to: var(--c-secondary-200);    /* settled hover fill */
+  --cta-label-hover: var(--simple-ink);
+  --cta-rest: 103%;       /* hidden at rest up to a 4.7:1 button */
+  --cta-rest-wide: 122%;  /* full-width buttons, up to about 8:1 */
+}
+
+/* Fluid heading sizes — the Figma values are the 1440px ceiling. */
+@media (max-width: 1200px) {
+  :root {
+    --size-display: clamp(40px, 7vw, 88px);
+    --size-h1: clamp(34px, 5.4vw, 64px);
+    --size-h2: clamp(28px, 4.2vw, 48px);
+    --size-h3: clamp(22px, 3vw, 32px);
+    --track-display: -0.045em;
+    --track-h1: -0.045em;
+    --track-h2: -0.04em;
+    --track-h3: -0.03em;
+    --gutter: 24px;
+  }
+}
+
+/* ============================================================
+   Surface classes — apply the documented colour-usage rules.
+   Put one on a <section> and its children inherit correct
+   heading / body / accent / card tokens.
+   ============================================================ */
+
+/* RULE 01 — LIGHT SURFACE: bg ≤ 200 → text ≥ 700 */
+.surface-white {
+  --surface: var(--c-white);
+  --on-surface-heading: var(--pi-900);
+  --on-surface-accent: var(--pi-600);
+  --on-surface-accent-display: var(--pi-500);
+  --on-surface-body: var(--pi-900);
+  --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
+  --on-surface-card: var(--c-white);
+}
+.surface-tint {
+  --surface: var(--pi-30);
+  --on-surface-heading: var(--pi-900);
+  --on-surface-accent: var(--pi-650);
+  --on-surface-accent-display: var(--pi-500);
+  --on-surface-body: var(--pi-900);
+  --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
+  --on-surface-card: var(--c-white);
+}
+.surface-tint-deep {
+  --surface: var(--pi-75);
+  --on-surface-heading: var(--pi-900);
+  --on-surface-accent: var(--pi-650);
+  --on-surface-accent-display: var(--pi-550);
+  --on-surface-body: var(--pi-900);
+  --on-surface-muted: var(--c-neutral-600);
+  --on-surface-eyebrow: var(--pi-900);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--pi-900);
+  --on-surface-link-hover: var(--pi-900);
+  --on-surface-card: var(--c-white);
+}
+
+/* RULE 02 — DARK SURFACE: bg ≥ 700 → text ≤ 200 or white.
+   Card bg steps 1 lighter than the section (RULE 03). */
+.surface-deep {
+  --surface: var(--pi-800);
+  --on-surface-heading: var(--c-white);
+  --on-surface-accent: var(--pi-300);
+  --on-surface-accent-display: var(--pi-300);
+  --on-surface-body: var(--c-white);
+  --on-surface-muted: var(--pi-250);
+  --on-surface-eyebrow: var(--c-white);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--c-white);
+  --on-surface-link-hover: var(--c-white);
+  --on-surface-card: var(--pi-700);
+}
+.surface-deepest {
+  --surface: var(--pi-900);
+  --on-surface-heading: var(--c-white);
+  --on-surface-accent: var(--pi-400);
+  --on-surface-accent-display: var(--pi-400);
+  --on-surface-body: var(--c-white);
+  --on-surface-muted: var(--pi-250);
+  --on-surface-eyebrow: var(--c-white);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--c-white);
+  --on-surface-link-hover: var(--c-white);
+  --on-surface-card: var(--pi-750);
+}
+.surface-ink {
+  --surface: var(--pi-1000);
+  --on-surface-heading: var(--pi-200);
+  --on-surface-accent: var(--pi-400);
+  --on-surface-accent-display: var(--pi-400);
+  --on-surface-body: var(--c-white);
+  --on-surface-muted: var(--pi-300);
+  --on-surface-eyebrow: var(--c-white);
+  --eyebrow-disc: var(--pi-400);
+  --eyebrow-dot: var(--c-white);
+  --on-surface-link-hover: var(--c-white);
+  --on-surface-card: var(--pi-850);
+}
+
+.surface-white,
+.surface-tint,
+.surface-tint-deep,
+.surface-deep,
+.surface-deepest,
+.surface-ink {
+  background: var(--surface);
+  color: var(--on-surface-body);
+}

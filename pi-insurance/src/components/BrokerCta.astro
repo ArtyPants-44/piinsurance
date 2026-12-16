@@ -1,0 +1,152 @@
+---
+import Icon from "./Icon.astro";
+import Cta from "./Cta.astro";
+import SimpleBrand from "./SimpleBrand.astro";
+import { phone } from "../data/content.js";
+import Eyebrow from "./Eyebrow.astro";
+---
+
+<section class="brk surface-deepest" id="contact">
+  <div class="brk__media" aria-hidden="true">
+    <img
+      src="/images/broker-alex.jpg"
+      alt=""
+      data-parallax="0.09"
+      loading="lazy" decoding="async"
+    />
+    <span class="brk__scrim"></span>
+  </div>
+
+  <div class="container brk__inner">
+    <div class="brk__copy">
+      <Eyebrow data-reveal style="--i:0">Prefer to talk?</Eyebrow>
+      <h2 class="h1 brk__title h-two-tone" data-reveal style="--i:1">
+        <span class="line">Talk to an</span>
+        <em class="line">insurance broker</em>
+      </h2>
+      <p class="body-lg brk__lede" data-reveal style="--i:2">
+        Alex Coombes, an insurance broker at Simple Insurance, checks your
+        contract clause and finds a policy that fits.
+      </p>
+
+      <div class="brk__actions" data-reveal style="--i:3">
+        <Cta label="Make an enquiry" href="/enquiry/" />
+        <a href={phone.href} class="btn-ghost brk__call">
+          <Icon name="phone" size={18} stroke={2.4} />
+          Call {phone.display}
+        </a>
+      </div>
+    </div>
+
+    <aside class="brk__card" data-reveal="right">
+      <span class="brk__card-label">Arranged by</span>
+      <SimpleBrand tone="light" height={38} />
+      <ul class="brk__points">
+        <li>
+          <span class="brk__tick" aria-hidden="true"><Icon name="check" size={13} stroke={3.4} /></span>
+          A broker works for you, not the insurer
+        </li>
+        <li>
+          <span class="brk__tick" aria-hidden="true"><Icon name="check" size={13} stroke={3.4} /></span>
+          Real quotes, compared on wording as well as price
+        </li>
+        <li>
+          <span class="brk__tick" aria-hidden="true"><Icon name="check" size={13} stroke={3.4} /></span>
+          Same person at renewal and at claim time
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .brk {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(76px, 10vw, 140px);
+  }
+  .brk__media { position: absolute; inset: -10% 0; z-index: -2; }
+  .brk__media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+    will-change: transform;
+  }
+  /* Image-overlay rule: dark scrim, white text, PI/300-400 accent */
+  .brk__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(19, 25, 59, 0.93) 0%,
+      rgba(19, 25, 59, 0.78) 46%,
+      rgba(19, 25, 59, 0.42) 100%
+    );
+  }
+
+  .brk__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(36px, 6vw, 84px);
+    align-items: center;
+  }
+
+  .brk__title { margin-top: 18px; max-width: 14ch; }
+  .brk__lede { margin-top: 20px; max-width: 42ch; color: var(--pi-150); }
+  .brk__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .brk__call { color: var(--pi-200); border-color: rgba(201, 213, 255, 0.35); }
+  .brk__call:hover { color: var(--c-white); }
+
+  .brk__card {
+    display: grid;
+    gap: 18px;
+    padding: clamp(24px, 3vw, 34px);
+    border-radius: var(--radius-card);
+    background: rgba(10, 14, 36, 0.55);
+    border: 1px solid rgba(174, 191, 255, 0.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .brk__card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pi-300);
+  }
+  .brk__points {
+    list-style: none;
+    padding: 18px 0 0;
+    margin: 0;
+    display: grid;
+    gap: 13px;
+    border-top: 1px solid rgba(174, 191, 255, 0.18);
+    font-size: 14px;
+    color: var(--pi-150);
+  }
+  .brk__points li { display: flex; align-items: flex-start; gap: 11px; }
+  .brk__tick {
+    display: grid;
+    place-items: center;
+    width: 20px; height: 20px;
+    flex: none;
+    margin-top: 1px;
+    border-radius: var(--radius-full);
+    /* Simple green, not PI blue: this panel is the parent brand
+       speaking. Green tile + deep-green glyph is the logo's own
+       pairing, so the ticks read off the lockup above them. */
+    background: var(--simple-green);
+    color: var(--simple-ink);
+  }
+
+  @media (max-width: 920px) {
+    .brk__inner { grid-template-columns: 1fr; }
+  }
+</style>

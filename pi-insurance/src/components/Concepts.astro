@@ -1,0 +1,171 @@
+---
+import Icon from "./Icon.astro";
+import { concepts } from "../data/content.js";
+import Eyebrow from "./Eyebrow.astro";
+import ClaimsCard from "./ClaimsCard.astro";
+
+/* The claims-made concept is the one people get wrong, and it is
+   inherently a timeline, so it gets a wider card and a drawn one
+   rather than another paragraph. */
+const feature = concepts.find((c) => c.feature);
+const rest = concepts.filter((c) => !c.feature);
+---
+
+<section class="con section surface-deep" id="how-pi-works">
+  <div class="container">
+    <header class="con__head" data-reveal>
+      <Eyebrow>Know your cover</Eyebrow>
+      <h2 class="h2 con__title h-two-tone">
+        <span class="line">How PI works,</span>
+        <em class="line">in plain English</em>
+      </h2>
+    </header>
+
+    <div class="con__grid">
+      <!-- 1 -->
+      <article class="con-card" data-reveal style="--i:0">
+        <span class="con-card__n" aria-hidden="true">01</span>
+        <h3 class="h4 con-card__title">{rest[0].title}</h3>
+        <p class="con-card__body">{rest[0].body}</p>
+        <a href={rest[0].href} class="link-arrow con-card__link">
+          Read more<span class="visually-hidden">: {rest[0].link}</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </article>
+
+      <!-- Feature: claims-made timeline -->
+      <ClaimsCard concept={feature} />
+
+      <!-- 3, 4, 5 -->
+      {rest.slice(1, 4).map((c, i) => (
+        <article class="con-card" data-reveal style={`--i:${i}`}>
+          <span class="con-card__n" aria-hidden="true">{String(i + 3).padStart(2, "0")}</span>
+          <h3 class="h4 con-card__title">{c.title}</h3>
+          <p class="con-card__body">{c.body}</p>
+          <a href={c.href} class="link-arrow con-card__link">
+            Read more<span class="visually-hidden">: {c.link}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </article>
+      ))}
+
+      <!-- 6 -->
+      <article class="con-card" data-reveal style="--i:0">
+        <span class="con-card__n" aria-hidden="true">06</span>
+        <h3 class="h4 con-card__title">{rest[4].title}</h3>
+        <p class="con-card__body">{rest[4].body}</p>
+        <a href={rest[4].href} class="link-arrow con-card__link">
+          Read more<span class="visually-hidden">: {rest[4].link}</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </article>
+
+      <!-- Glossary -->
+      <a href="/glossary/" class="con-gloss" data-reveal style="--i:1">
+        <span class="con-gloss__num">61</span>
+        <span class="con-gloss__text">
+          <strong>PI glossary</strong>
+          <span>61 terms in plain English, for when a policy stops making sense.</span>
+        </span>
+        <span class="con-gloss__arrow" aria-hidden="true">
+          <Icon name="arrow-up-right" size={24} />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .con__head { max-width: 40ch; }
+  .con__title { margin-top: 18px; }
+
+  .con__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: clamp(36px, 4.5vw, 60px);
+  }
+
+  .con-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px;
+    border-radius: var(--radius-md);
+    background: var(--on-surface-card);
+    border: 1px solid rgba(174, 191, 255, 0.14);
+    transition: transform var(--dur-mid) var(--ease-out),
+                border-color var(--dur-mid) var(--ease-out);
+  }
+  .con-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pi-400);
+  }
+
+  .con-card__n {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--pi-300);
+  }
+  .con-card__title { color: var(--c-white); text-wrap: balance; }
+  .con-card__body {
+    font-size: var(--size-body-sm);
+    line-height: 1.6;
+    color: var(--pi-200);
+  }
+  /* Set the token, not `color` — a direct colour here would out-rank
+     the global :hover rule and strand the link on its resting tone. */
+  .con-card__link { margin-top: auto; padding-top: 8px; --on-surface-accent: var(--pi-300); }
+
+  /* ---- Glossary ---- */
+  .con-gloss {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 26px 30px;
+    border-radius: var(--radius-md);
+    background: rgba(114, 135, 245, 0.12);
+    border: 1px dashed rgba(174, 191, 255, 0.4);
+    transition: background var(--dur-mid) var(--ease-out),
+                border-color var(--dur-mid) var(--ease-out);
+  }
+  .con-gloss:hover {
+    background: rgba(114, 135, 245, 0.22);
+    border-color: var(--pi-400);
+  }
+  .con-gloss__num {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: clamp(38px, 4.4vw, 54px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--pi-300);
+    flex: none;
+  }
+  .con-gloss__text { display: grid; gap: 4px; }
+  .con-gloss__text strong {
+    font-family: var(--font-primary);
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--c-white);
+  }
+  .con-gloss__text span { font-size: 13.5px; color: var(--pi-200); }
+  .con-gloss__arrow {
+    margin-left: auto;
+    color: var(--pi-300);
+    transition: transform var(--dur-mid) var(--ease-out);
+  }
+  .con-gloss:hover .con-gloss__arrow { transform: translate(4px, -4px); }
+
+  @media (max-width: 1040px) {
+    .con__grid { grid-template-columns: repeat(2, 1fr); }
+    .con-gloss { grid-column: span 2; }
+  }
+  @media (max-width: 680px) {
+    .con__grid { grid-template-columns: 1fr; }
+    .con-gloss { grid-column: span 1; flex-wrap: wrap; gap: 14px; }
+  }
+</style>

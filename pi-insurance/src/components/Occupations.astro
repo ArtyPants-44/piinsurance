@@ -1,0 +1,160 @@
+---
+import Icon from "./Icon.astro";
+import { popularOccupations as occupations } from "../data/content.js";
+import Eyebrow from "./Eyebrow.astro";
+---
+
+<section class="occ section surface-tint-deep" id="occupations">
+  <div class="container">
+    <header class="occ__head">
+      <div data-reveal>
+        <Eyebrow>Start with your work</Eyebrow>
+        <h2 class="h2 occ__title h-two-tone">
+          <span class="line">Popular</span>
+          <em class="line">occupations</em>
+        </h2>
+      </div>
+      <a href="/occupations/" class="link-arrow occ__all" data-reveal style="--i:1">
+        See all occupations
+        <Icon name="arrow-up-right" size={18} />
+      </a>
+    </header>
+
+    <ul class="occ__grid">
+      {occupations.map((o, i) => (
+        <li data-reveal="scale" style={`--i:${i % 3}`}>
+          <a href={o.href} class="occ-tile">
+            <span class="occ-tile__icon" aria-hidden="true">
+              <Icon name={o.icon} size={30} />
+            </span>
+            <span class="occ-tile__body">
+              <span class="occ-tile__label">{o.label}</span>
+              <span class="occ-tile__tag">{o.tag}</span>
+            </span>
+            <span class="occ-tile__arrow" aria-hidden="true">
+              <Icon name="arrow-up-right" size={22} />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .occ__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(32px, 4vw, 52px);
+  }
+  .occ__title { margin-top: 18px; }
+
+  .occ__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .occ-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: 22px 22px 22px 20px;
+    border-radius: var(--radius-md);
+    background: var(--on-surface-card);
+    border: 1px solid transparent;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform var(--dur-mid) var(--ease-out),
+                box-shadow var(--dur-mid) var(--ease-out),
+                border-color var(--dur-mid) var(--ease-out);
+  }
+  /* PI wash rises from the bottom on hover */
+  .occ-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg, var(--pi-500), var(--pi-700));
+    opacity: 0;
+    transform: translateY(30%);
+    transition: opacity var(--dur-mid) var(--ease-out),
+                transform var(--dur-mid) var(--ease-out);
+  }
+  .occ-tile:hover, .occ-tile:focus-visible {
+    transform: translateY(-5px);
+    border-color: var(--pi-500);
+    box-shadow: 0 24px 46px -26px rgba(47, 57, 127, 0.55);
+  }
+  .occ-tile:hover::before, .occ-tile:focus-visible::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .occ-tile__icon {
+    display: grid;
+    place-items: center;
+    width: 52px; height: 52px;
+    flex: none;
+    border-radius: 14px;
+    background: var(--pi-50);
+    color: var(--pi-650);
+    transition: background var(--dur-mid) var(--ease-out),
+                color var(--dur-mid) var(--ease-out);
+  }
+  .occ-tile:hover .occ-tile__icon {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--c-white);
+  }
+
+  .occ-tile__body { display: grid; gap: 4px; min-width: 0; }
+  .occ-tile__label {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--pi-900);
+    transition: color var(--dur-mid) var(--ease-out);
+  }
+  .occ-tile__tag {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--c-neutral-600);
+    transition: color var(--dur-mid) var(--ease-out);
+  }
+  .occ-tile:hover .occ-tile__label { color: var(--c-white); }
+  .occ-tile:hover .occ-tile__tag { color: var(--pi-150); }
+
+  .occ-tile__arrow {
+    margin-left: auto;
+    align-self: flex-start;
+    color: var(--pi-300);
+    opacity: 0;
+    transform: translate(-6px, 6px);
+    transition: opacity var(--dur-mid) var(--ease-out),
+                transform var(--dur-mid) var(--ease-out),
+                color var(--dur-mid) var(--ease-out);
+  }
+  .occ-tile:hover .occ-tile__arrow,
+  .occ-tile:focus-visible .occ-tile__arrow {
+    opacity: 1;
+    transform: none;
+    color: var(--c-white);
+  }
+
+  @media (max-width: 1000px) {
+    .occ__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .occ__grid { grid-template-columns: 1fr; gap: 12px; }
+    .occ-tile { padding: 18px; }
+  }
+</style>

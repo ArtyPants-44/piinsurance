@@ -1,0 +1,398 @@
+---
+/**
+ * Occupation finder — the hero search.
+ *
+ * Every one of the 42 occupations is rendered here as a real link, grouped
+ * by category, so the list works with no JavaScript and is crawlable. The
+ * script in src/scripts/finder.js then filters, ranks and regroups those
+ * same nodes as you type; it never builds markup of its own.
+ *
+ * Three views:
+ *  - focus, empty: the nine most-asked, under "Most asked"
+ *  - typing:       matches across all 42, grouped by category, best group first
+ *  - browse:       all 42 by category ("See all occupations" / "Browse all")
+ */
+import Icon from "./Icon.astro";
+import { occupations, occupationCategories, popularOccupations } from "../data/content.js";
+
+const total = occupations.length;
+const popularRank = new Map(popularOccupations.map((o, i) => [o.label, i]));
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+---
+
+<div class="finder" data-finder>
+  <label class="finder__label" for="occupation-search">What do you do?</label>
+
+  <div class="finder__shell">
+    <div class="finder__field">
+      <span class="finder__icon" aria-hidden="true">
+        <Icon name="search" size={18} stroke={3.4} />
+      </span>
+      <input
+        id="occupation-search"
+        class="finder__input"
+        type="text"
+        inputmode="search"
+        enterkeyhint="go"
+        role="combobox"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-expanded="false"
+        aria-controls="occupation-results"
+        aria-autocomplete="list"
+        aria-describedby="occupation-hint"
+        placeholder="e.g. architect, bookkeeper, drafter"
+        data-finder-input
+      />
+      <button class="finder__clear" type="button" data-finder-clear aria-label="Clear search">
+        <Icon name="close" size={16} stroke={3.2} />
+      </button>
+    </div>
+
+    <div class="finder__panel" data-finder-panel>
+      <div class="finder__results" id="occupation-results" role="listbox" aria-label="Occupations" data-finder-results>
+        <div class="finder__group" role="group" aria-labelledby="finder-g-popular" data-group="popular" hidden>
+          <div class="finder__group-label" id="finder-g-popular">
+            <span>Most asked</span>
+          </div>
+        </div>
+
+        {occupationCategories.map((c) => {
+          const items = occupations.filter((o) => o.category === c.id);
+          return (
+            <div class="finder__group" role="group" aria-labelledby={`finder-g-${c.id}`} data-group={c.id}>
+              <div class="finder__group-label" id={`finder-g-${c.id}`}>
+                <Icon name={c.icon} size={15} />
+                <span>{c.label}</span>
+                <span class="finder__group-count" data-group-count aria-hidden="true">{items.length}</span>
+              </div>
+              {items.map((o) => (
+                <a
+                  href={o.href}
+                  id={`occ-${slug(o.label)}`}
+                  class="finder__option"
+                  role="option"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-finder-option
+                  data-label={o.label}
+                  data-category={c.id}
+                  data-category-label={c.label}
+                  data-terms={o.terms.join("|")}
+                  data-popular={popularRank.has(o.label) ? String(popularRank.get(o.label)) : undefined}
+                >
+                  <span class="finder__option-icon" aria-hidden="true">
+                    <Icon name={o.icon} size={22} />
+                  </span>
+                  <span class="finder__option-text">
+                    <span class="finder__option-label" data-option-label>{o.label}</span>
+                    <span class="finder__option-sub">{o.tag ?? c.label}</span>
+                  </span>
+                  <span class="finder__option-arrow" aria-hidden="true">
+                    <Icon name="arrow-up-right" size={20} />
+                  </span>
+                </a>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="finder__empty" data-finder-empty hidden>
+        <p>
+          Nothing matches “<span data-finder-echo></span>” yet. We arrange
+          cover for far more occupations than this list.
+        </p>
+        <a href="/enquiry/" class="link-arrow">
+          Tell us what you do
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+
+      <div class="finder__foot" data-finder-foot>
+        <button type="button" class="finder__browse" data-finder-browse>
+          Browse all {total} occupations
+          <Icon name="arrow-up-right" size={16} />
+        </button>
+        <a href="/occupations/" class="finder__page" data-finder-page hidden>
+          Open the occupations page
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <p class="finder__hint" id="occupation-hint">
+    Nine most-asked occupations. <a href="/occupations/" data-finder-all>See all occupations</a>
+  </p>
+  <p class="sr-only" aria-live="polite" data-finder-live></p>
+</div>
+
+<style>
+  .finder {
+    position: relative;
+    width: min(100%, 522px);
+    margin-inline: auto;
+    text-align: left;
+  }
+  .finder__label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--c-white);
+    text-align: center;
+  }
+  .finder__shell { position: relative; }
+
+  /* ---- Field: Figma "Occupation search field" ---- */
+  .finder__field {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    height: 72px;
+    padding: 0 14px 0 24.5px;
+    border-radius: var(--radius-full);
+    background: var(--hero-field-bg);
+    border: 1.5px solid var(--hero-field-line);
+    transition: border-color var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .finder.is-open .finder__field,
+  .finder__field:focus-within {
+    border-color: var(--pi-400);
+    box-shadow: 0 0 0 5px rgba(114, 135, 245, 0.22);
+  }
+  .finder__icon { display: grid; flex: none; color: var(--c-white); }
+  .finder__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--c-white);
+    font-family: var(--font-body);
+    font-size: 18px;
+    letter-spacing: 0.016em;
+    outline: none;
+  }
+  .finder__input::placeholder { color: var(--hero-placeholder); opacity: 1; }
+
+  .finder__clear {
+    display: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--pi-200);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .finder__clear:hover { background: rgba(255, 255, 255, 0.2); color: var(--c-white); }
+  .finder.has-query .finder__clear { display: grid; }
+
+  /* ---- Results panel ---- */
+  .finder__panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    max-height: min(58vh, 470px);   /* finder.js refines this to the room below the field */
+    border-radius: var(--radius-md);
+    background: #101533;
+    border: 1px solid rgba(174, 191, 255, 0.22);
+    box-shadow: 0 34px 80px -30px rgba(0, 0, 0, 0.95);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+    transform-origin: 50% 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out),
+                visibility 0s linear var(--dur-fast);
+  }
+  .finder.is-open .finder__panel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    visibility: visible;
+    transition: opacity var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out),
+                visibility 0s;
+  }
+
+  .finder__results {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(174, 191, 255, 0.3) transparent;
+  }
+  .finder__group[hidden] { display: none; }
+
+  /* Sticky so the category stays named while you scroll the full list */
+  .finder__group-label {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -8px;
+    padding: 14px 20px 8px;
+    background: #101533;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pi-300);
+  }
+  .finder__group-label :global(svg) { flex: none; opacity: 0.9; }
+  .finder__group-count {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: rgba(174, 191, 255, 0.12);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--pi-200);
+  }
+
+  .finder__option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    color: var(--c-white);
+    scroll-margin: 46px 0 8px;   /* clear the sticky group label */
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .finder__option[hidden] { display: none; }
+  .finder__option:hover,
+  .finder__option.is-active { background: rgba(114, 135, 245, 0.24); }
+
+  .finder__option-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--pi-300);
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .finder__option.is-active .finder__option-icon {
+    background: var(--pi-500);
+    color: var(--c-white);
+  }
+  .finder__option-text { display: grid; gap: 2px; min-width: 0; }
+  .finder__option-label {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .finder__option-label :global(mark) {
+    background: none;
+    color: var(--pi-300);
+    box-shadow: inset 0 -2px 0 rgba(143, 164, 255, 0.55);
+  }
+  .finder__option-sub {
+    font-size: 12.5px;
+    color: var(--pi-250);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .finder__option-arrow {
+    margin-left: auto;
+    flex: none;
+    color: var(--pi-300);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .finder__option:hover .finder__option-arrow,
+  .finder__option.is-active .finder__option-arrow { opacity: 1; transform: none; }
+
+  .finder__empty {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding: 22px 20px 6px;
+    color: var(--pi-200);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .finder__empty[hidden] { display: none; }
+  .finder__empty [data-finder-echo] { color: var(--c-white); font-weight: 600; }
+
+  .finder__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-top: 1px solid rgba(174, 191, 255, 0.14);
+  }
+  .finder__foot[hidden] { display: none; }
+  .finder__browse,
+  .finder__page {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 600 13.5px/1.4 var(--font-body);
+    color: var(--pi-200);
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .finder__browse:hover, .finder__page:hover { color: var(--c-white); }
+  .finder__browse[hidden], .finder__page[hidden] { display: none; }
+
+  /* ---- Hint ---- */
+  .finder__hint {
+    margin-top: 8px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.009em;
+    color: var(--pi-300);
+  }
+  .finder__hint a {
+    color: var(--pi-10);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+  }
+  .finder__hint a:hover { text-decoration-thickness: 2px; }
+
+  @media (max-width: 560px) {
+    .finder__field { height: 62px; gap: 14px; padding-left: 20px; }
+    .finder__input { font-size: 16px; }  /* 16px stops iOS zooming on focus */
+    .finder__panel { max-height: min(56vh, 420px); }
+    .finder__group-count { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .finder__panel { transform: none; }
+  }
+</style>

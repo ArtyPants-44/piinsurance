@@ -1,0 +1,432 @@
+---
+/**
+ * Claims-made feature card — Figma "Claims-made policy · animation-01/02".
+ *
+ * The timeline tells the claims-made story in four beats, driven by
+ * src/scripts/claims.js when the card is in view:
+ *   1. 2025  the work is done          (start marker + label)
+ *   2. 2026  a year passes, cover renews (the marker travels, line draws)
+ *   3. 2027  the client complains       (arrives, coral pulse)
+ *   4. the 2027 policy sweeps back to 2025: one coral banner, arrow-tipped,
+ *      covering every year behind it.
+ *
+ * Everything here renders the FINAL frame by default (animation-02), so
+ * with no JavaScript or under reduced motion the card is simply the
+ * finished design. The script hides it ("armed") and plays it once.
+ *
+ * Geometry is driven by three custom properties on .cm__track, and every
+ * animated value is a percentage or a scale, so the timeline stays exact
+ * at any width — including if the window is resized mid-animation.
+ *   --edge  centre of the 2025/2027 markers from each side (half a label column)
+ *   --m     marker diameter
+ *   --r     marker radius
+ */
+import Icon from "./Icon.astro";
+
+interface Props {
+  concept: { title: string; body: string; href: string; link: string };
+  number?: string;
+}
+const { concept, number = "02" } = Astro.props;
+---
+
+<article class="cm" data-claims data-reveal style="--i:1">
+  <div class="cm__intro">
+    <span class="cm__n" aria-hidden="true">{number}</span>
+    <h3 class="cm__title">{concept.title}</h3>
+    <p class="cm__body">{concept.body}</p>
+    <a href={concept.href} class="link-arrow cm__link">
+      Read more<span class="visually-hidden">: {concept.link}</span>
+      <Icon name="arrow-up-right" size={17} />
+    </a>
+  </div>
+
+  <div class="cm__tl" data-claims-tl>
+    <button type="button" class="cm__replay" data-cm="replay" hidden aria-label="Replay the claims-made timeline">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" /><path d="M4.5 3.8v3.9h3.9" />
+      </svg>
+      Replay
+    </button>
+    <div class="cm__track" aria-hidden="true">
+      <span class="cm__guide" data-cm="guide"></span>
+      <span class="cm__fill" data-cm="fill"></span>
+      <span class="cm__tick" data-cm="tick"></span>
+
+      <!-- The 2027 policy: a coral banner revealed right-to-left, with an
+           arrowhead that rides its leading edge back to 2025 -->
+      <div class="cm__bar" data-cm="bar">
+        <span class="cm__bar-text" data-cm="bar-text">
+          <svg class="cm__shield" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.8 4.9 5.6v5.6c0 4.6 3 8.3 7.1 10 4.1-1.7 7.1-5.4 7.1-10V5.6L12 2.8Z" />
+            <path class="cm__check" data-cm="check" pathLength="1" d="m8.8 12.1 2.3 2.3 4.2-4.5" />
+          </svg>
+          <span><span class="cm__your">Your </span>2027 policy responds</span>
+        </span>
+      </div>
+      <span class="cm__tip-run" data-cm="tip-run"><span class="cm__tip" data-cm="tip"></span></span>
+
+      <!-- 2025 -->
+      <span class="cm__marker" data-cm="m-start">
+        <span class="cm__pulse" data-cm="pulse-start"></span>
+      </span>
+      <span class="cm__ms cm__ms--start" data-cm="l-start">
+        <span class="cm__year">2025</span>
+        <span class="cm__event">You do the work</span>
+      </span>
+
+      <!-- 2026: shown on the way through, absorbed when the policy covers it -->
+      <span class="cm__ms cm__ms--mid" data-cm="l-mid">
+        <span class="cm__year">2026</span>
+        <span class="cm__event">Cover renews</span>
+      </span>
+
+      <!-- 2027 -->
+      <span class="cm__ms cm__ms--end" data-cm="l-end">
+        <span class="cm__year">2027</span>
+        <span class="cm__event">Client complains</span>
+      </span>
+
+      <!-- The travelling marker. The run spans start-to-end centre, its
+           marker sits on the run's right edge, and the run slides from
+           -100% to 0 — so the marker's position is a pure percentage. -->
+      <span class="cm__run" data-cm="run">
+        <span class="cm__head" data-cm="head">
+          <span class="cm__head-ring" data-cm="head-ring"></span>
+          <span class="cm__pulse cm__pulse--end" data-cm="pulse-end"></span>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <div class="cm__foot">
+    <p class="cm__note">Cover has to be in force when the claim arrives — not when the work was done.</p>
+  </div>
+</article>
+
+<style>
+  /* ---------- Card: Figma "Claims-made policy card" ---------- */
+  .cm {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 32px 33px 22px;
+    border-radius: 17px;
+    border: 1.33px solid var(--pi-500);
+    background: linear-gradient(146deg, var(--pi-700) 0%, var(--pi-800) 84%);
+    transition: transform var(--dur-mid) var(--ease-out),
+                border-color var(--dur-mid) var(--ease-out);
+  }
+  .cm:hover { transform: translateY(-4px); border-color: var(--pi-400); }
+
+  .cm__intro { display: flex; flex-direction: column; align-items: flex-start; }
+  .cm__n {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 12.667px;
+    line-height: 18.667px;
+    letter-spacing: 0.2em;
+    color: var(--pi-300);
+  }
+  .cm__title {
+    margin-top: 10.667px;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: clamp(21px, 2.3vw, 26.667px);
+    line-height: 1.4;
+    letter-spacing: -0.0285em;
+    color: var(--c-white);
+    text-wrap: balance;
+  }
+  .cm__body {
+    margin-top: 8px;
+    max-width: 590px;             /* the frame's line length: two lines on desktop */
+    font-size: 15.307px;
+    line-height: 24.533px;
+    color: var(--pi-200);
+    text-wrap: pretty;
+  }
+  .cm__link {
+    margin-top: 18.667px;
+    gap: 16px;
+    font-size: 17.533px;
+    --on-surface-accent: var(--pi-300);
+  }
+
+  /* ---------- Timeline ---------- */
+  .cm__tl {
+    container: cm / inline-size;
+    position: relative;
+    margin-top: clamp(30px, 4vw, 43px);
+  }
+  .cm__track {
+    --edge: 55px;
+    --m: 26.667px;
+    --r: calc(var(--m) / 2);
+    position: relative;
+    height: 88px;
+    /* The arrowhead's carrier waits off the right edge until the sweep;
+       clip it so it can never widen the page. x only: pulses rise above. */
+    overflow-x: clip;
+  }
+
+  /* dotted guide: where the line is going */
+  .cm__guide, .cm__fill {
+    position: absolute;
+    left: var(--edge);
+    right: var(--edge);
+    top: calc(var(--r) - 1px);
+    height: 2px;
+  }
+  .cm__guide {
+    background: repeating-linear-gradient(90deg, rgba(158, 177, 255, 0.32) 0 4px, transparent 4px 9px);
+  }
+  .cm__fill {
+    z-index: 1;
+    border-radius: 2px;
+    background: var(--pi-350);
+    transform-origin: left center;
+  }
+  .cm__tick {
+    position: absolute;
+    z-index: 1;
+    left: calc(50% - 4px);
+    top: calc(var(--r) - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pi-300);
+    box-shadow: 0 0 0 3px var(--pi-750);
+  }
+
+  /* ---- 2027 policy banner ---- */
+  .cm__bar {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--edge) + var(--r) + 2.7px + 11px);
+    right: calc(var(--edge) - 15px);
+    top: calc(var(--r) - 15.5px);
+    height: 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 26px 0 10px;        /* keep clear of the 2027 dot in the round end */
+    border-radius: 0 21.333px 21.333px 0;
+    background: linear-gradient(90deg, var(--c-secondary-500), var(--c-secondary-400));
+    box-shadow: 0 8px 22px -10px rgba(233, 50, 36, 0.75);
+    clip-path: inset(0 0 0 0);
+  }
+  .cm__bar-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 10.667px;
+    min-width: 0;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12.667px;
+    line-height: 18.667px;
+    color: var(--c-white);
+    white-space: nowrap;
+  }
+  .cm__shield { width: 22px; height: 22px; flex: none; }
+  .cm__check { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+  .cm__tip-run {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--edge) + var(--r) + 2.7px + 11px);
+    right: calc(var(--edge) - 15px);
+    top: calc(var(--r) - 15.5px);
+    height: 31px;
+    pointer-events: none;
+  }
+  .cm__tip {
+    position: absolute;
+    right: calc(100% - 0.5px);     /* half-pixel overlap: no seam against the bar */
+    top: 0;
+    width: 11.5px;
+    height: 31px;
+    background: var(--c-secondary-500);
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+
+  /* ---- Markers ---- */
+  .cm__marker, .cm__head {
+    position: absolute;
+    width: var(--m);
+    height: var(--m);
+    border-radius: 50%;
+  }
+  .cm__marker {
+    z-index: 4;
+    left: calc(var(--edge) - var(--r));
+    top: 0;
+    background: rgba(114, 135, 245, 0.55);
+  }
+  .cm__marker::after {
+    content: "";
+    position: absolute;
+    inset: 5.667px;
+    border-radius: 50%;
+    background: var(--pi-300);
+  }
+
+  .cm__run {
+    position: absolute;
+    z-index: 3;
+    left: var(--edge);
+    right: var(--edge);
+    top: var(--r);
+    height: 0;
+  }
+  .cm__head {
+    right: calc(var(--r) * -1);
+    top: calc(var(--r) * -1);
+  }
+  .cm__head::after {
+    content: "";
+    position: absolute;
+    inset: 5.667px;
+    border-radius: 50%;
+    background: var(--c-white);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+  .cm__head-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(114, 135, 245, 0.55);
+    opacity: 0;          /* final frame: white dot sitting on the coral banner */
+  }
+
+  .cm__pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--c-secondary-400);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---- Labels ---- */
+  .cm__ms {
+    position: absolute;
+    top: calc(var(--m) + 10.667px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .cm__ms--start { left: 0; width: calc(var(--edge) * 2); }
+  .cm__ms--end   { right: 0; width: calc(var(--edge) * 2); }
+  .cm__ms--mid {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(120px, calc(100% - var(--edge) * 4 - 12px));
+    opacity: 0;          /* not in the final frame: the policy absorbs it */
+  }
+  .cm__year {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 20.333px;
+    line-height: 26.667px;
+    letter-spacing: -0.021em;
+    color: var(--c-white);
+    font-variant-numeric: tabular-nums;
+  }
+  .cm__event {
+    font-family: var(--font-body);
+    font-size: 13.067px;
+    line-height: 20px;
+    color: var(--pi-250);
+    white-space: nowrap;
+  }
+  .cm__ms--mid .cm__event { color: var(--pi-300); }
+
+  /* ---------- Footer: Figma "Coverage note" ---------- */
+  .cm__foot {
+    margin-top: 18px;
+    padding-top: 17.333px;
+    border-top: 1px solid var(--pi-700);
+  }
+  .cm__note {
+    font-size: 14px;
+    line-height: 21.333px;
+    color: var(--pi-250);
+  }
+  /* Out of flow, in the empty space above the 2027 end: appearing when
+     the animation ends must not reflow the note below. */
+  .cm__replay {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 4px 2px;
+    border: 0;
+    background: none;
+    font: 600 13px/1 var(--font-body);
+    color: var(--pi-300);
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .cm__replay[hidden] { display: none; }
+  .cm__replay:hover, .cm__replay:focus-visible { color: var(--c-white); }
+  .cm__replay svg { transition: transform 600ms var(--ease-out); }
+  .cm__replay:hover svg { transform: rotate(-200deg); }
+
+  /* ---------- Armed: hidden until the script plays it ----------
+     Matches the first frame of every animation in claims.js, so arming
+     and starting are seamless. */
+  .cm__tl.is-armed :is(.cm__guide, .cm__ms--start, .cm__ms--end, .cm__ms--mid, .cm__tip) { opacity: 0; }
+  .cm__tl.is-armed :is(.cm__marker, .cm__head, .cm__tick) { transform: scale(0); }
+  .cm__tl.is-armed .cm__fill { transform: scaleX(0); }
+  .cm__tl.is-armed .cm__run { transform: translateX(-100%); }
+  .cm__tl.is-armed .cm__head-ring { opacity: 1; }
+  .cm__tl.is-armed .cm__bar { clip-path: inset(0 0 0 100%); }
+  .cm__tl.is-armed .cm__tip-run { transform: translateX(100%); }
+  .cm__tl.is-armed .cm__bar-text { opacity: 0; }
+  .cm__tl.is-armed .cm__check { stroke-dashoffset: 1; }
+
+  /* ---------- Responsive ----------
+     The card spans two columns on desktop and tablet, one on phones.
+     The timeline sizes itself from its own width (container queries),
+     not the window, so it is right wherever the card ends up. */
+  @media (max-width: 680px) {
+    .cm { grid-column: span 1; padding: 24px 20px 18px; }
+    .cm__body { font-size: 15px; line-height: 1.6; }
+    .cm__link { font-size: 16.5px; }
+  }
+
+  @container cm (max-width: 520px) {
+    .cm__track { --edge: 46px; --m: 24px; height: 104px; }
+    .cm__year { font-size: 18px; line-height: 24px; }
+    .cm__event {
+      font-size: 12px;
+      line-height: 16px;
+      white-space: normal;
+      text-wrap: balance;
+    }
+    .cm__bar-text { font-size: 12px; gap: 7px; }
+    .cm__shield { width: 18px; height: 18px; }
+  }
+  /* banner text budget: drop "Your", then the shield */
+  @container cm (max-width: 346px) { .cm__your { display: none; } }
+  @container cm (max-width: 282px) {
+    .cm__track { --edge: 36px; --m: 22px; }
+    .cm__shield { display: none; }
+    .cm__bar { padding: 0 24px 0 6px; }
+    .cm__bar-text { font-size: 11px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cm, .cm__replay svg { transition: none; }
+    .cm:hover { transform: none; }
+  }
+</style>

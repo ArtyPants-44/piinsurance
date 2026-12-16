@@ -1,0 +1,43 @@
+---
+/**
+ * Simple Insurance lockup — the parent brand.
+ *
+ * Deliberately a separate component from Brand.astro (PI). These are two
+ * different marks with different meanings: Brand is the site's identity,
+ * SimpleBrand names the broker arranging the cover. Don't swap one for
+ * the other.
+ */
+import { simplePaths as P, simpleViewBox, SIMPLE_GREEN, SIMPLE_INK } from "../data/simple-logo.js";
+
+interface Props {
+  tone?: "light" | "dark";
+  height?: number;
+  class?: string;
+}
+const { tone = "dark", height = 32, class: className = "" } = Astro.props;
+const ins = tone === "light" ? "#FFFFFF" : SIMPLE_INK;
+---
+
+<svg
+  class={className || undefined}
+  height={height}
+  viewBox={simpleViewBox}
+  fill="none"
+  role="img"
+  aria-label="Simple Insurance"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path d={P.tile} fill={SIMPLE_GREEN} />
+  <path d={P.s1} fill={SIMPLE_INK} />
+  <path d={P.s2} fill={SIMPLE_INK} />
+  <path d={P.s3} fill={SIMPLE_INK} />
+  <path d={P.s4} fill={SIMPLE_INK} />
+  <path d={P.s5} fill={SIMPLE_INK} />
+  <path d={P.dot} fill="#FFFFFF" />
+  <path d={P.simple} fill={SIMPLE_GREEN} />
+  <path d={P.insurance} fill={ins} />
+</svg>
+
+<style>
+  svg { width: auto; display: block; }
+</style>

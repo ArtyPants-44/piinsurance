@@ -1,0 +1,144 @@
+---
+import Icon from "./Icon.astro";
+import { faqs, phone } from "../data/content.js";
+import Eyebrow from "./Eyebrow.astro";
+---
+
+<section class="faq section surface-tint" id="faq">
+  <div class="container faq__inner">
+    <header class="faq__head" data-reveal>
+      <Eyebrow>Before you ask</Eyebrow>
+      <h2 class="h2 faq__title h-two-tone">
+        <span class="line">Common</span>
+        <em class="line">questions</em>
+      </h2>
+      <p class="faq__sub">
+        Still stuck? Call <a href={phone.href}>{phone.display}</a> and ask a
+        broker directly.
+      </p>
+    </header>
+
+    <div class="faq__list">
+      {faqs.map((f, i) => (
+        <div class="faq-item" data-accordion-item data-reveal style={`--i:${i}`}>
+          <h3>
+            <button
+              class="faq-item__q"
+              type="button"
+              data-accordion-trigger
+              aria-expanded="false"
+              id={`faq-q-${i}`}
+              aria-controls={`faq-a-${i}`}
+            >
+              <span>{f.q}</span>
+              <span class="faq-item__sign" aria-hidden="true">
+                <Icon name="plus" size={22} stroke={2.2} />
+              </span>
+            </button>
+          </h3>
+          <div
+            class="faq-item__panel"
+            data-accordion-panel
+            id={`faq-a-${i}`}
+            role="region"
+            aria-labelledby={`faq-q-${i}`}
+          >
+            <p>{f.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__inner {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .faq__title { margin-top: 18px; }
+  .faq__sub {
+    margin-top: 20px;
+    font-size: var(--size-body-sm);
+    color: var(--c-neutral-600);
+    max-width: 30ch;
+  }
+  .faq__sub a {
+    font-weight: 700;
+    color: var(--pi-650);
+    box-shadow: inset 0 -1px 0 0 currentColor;
+  }
+
+  .faq__list { display: grid; gap: 12px; }
+
+  .faq-item {
+    border-radius: var(--radius-md);
+    background: var(--c-white);
+    border: 1px solid var(--pi-100);
+    overflow: hidden;
+    transition: border-color var(--dur-mid) var(--ease-out),
+                box-shadow var(--dur-mid) var(--ease-out);
+  }
+  .faq-item.is-open {
+    border-color: var(--pi-300);
+    box-shadow: 0 20px 44px -30px rgba(47, 57, 127, 0.5);
+  }
+
+  .faq-item h3 { margin: 0; font: inherit; }
+  .faq-item__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    padding: 22px 24px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: clamp(16px, 1.6vw, 19px);
+    letter-spacing: -0.015em;
+    color: var(--pi-800);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .faq-item__q:hover { color: var(--pi-600); }
+
+  .faq-item__sign {
+    display: grid;
+    place-items: center;
+    width: 34px; height: 34px;
+    flex: none;
+    border-radius: var(--radius-full);
+    background: var(--pi-50);
+    color: var(--pi-650);
+    transition: transform var(--dur-mid) var(--ease-out),
+                background var(--dur-mid) var(--ease-out),
+                color var(--dur-mid) var(--ease-out);
+  }
+  .faq-item.is-open .faq-item__sign {
+    transform: rotate(135deg);
+    background: var(--pi-500);
+    color: var(--c-white);
+  }
+
+  .faq-item__panel {
+    height: 0;
+    overflow: hidden;
+    transition: height var(--dur-mid) var(--ease-out);
+  }
+  .faq-item__panel p {
+    padding: 0 24px 24px;
+    font-size: var(--size-body-sm);
+    line-height: 1.65;
+    color: var(--c-neutral-700);
+    max-width: 62ch;
+  }
+
+  @media (max-width: 860px) {
+    .faq__inner { grid-template-columns: 1fr; }
+  }
+</style>

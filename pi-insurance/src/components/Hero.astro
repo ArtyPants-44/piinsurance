@@ -1,0 +1,231 @@
+---
+/**
+ * Video header — Figma 1807:12441.
+ *
+ * Full-bleed video under a flat 63% black scrim, centred two-tone
+ * headline, the occupation finder, and the CTA row on an 8px backdrop
+ * blur. The chunky PI arrow sits off the CTA row's left edge and drifts
+ * with the cursor, the same move as the Simple Insurance hero.
+ *
+ * The video poster is its own first frame, so there is no jump when
+ * playback starts; under reduced motion motion.js holds that frame.
+ */
+import Icon from "./Icon.astro";
+import Cta from "./Cta.astro";
+import Finder from "./Finder.astro";
+import { phone } from "../data/content.js";
+---
+
+<section class="hero" id="top">
+  <div class="hero__media" aria-hidden="true">
+    <video
+      class="hero__video"
+      data-hero-video
+      data-parallax="0.1"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/images/hero-pi.jpg"
+      disablepictureinpicture
+    >
+      <source src="/images/hero-pi.mp4" type="video/mp4" />
+    </video>
+    <span class="hero__scrim"></span>
+  </div>
+
+  <div class="container hero__inner">
+    <h1 class="hero__title" data-reveal style="--i:0">
+      <span class="line">Professional Indemnity</span>
+      <span class="line">insurance <em>for your work</em></span>
+    </h1>
+
+    <p class="hero__lede" data-reveal style="--i:1">
+      Find your occupation, see what cover clients and regulators ask for,
+      and get real quotes through an insurance broker.
+    </p>
+
+    <div class="hero__finder" data-reveal style="--i:2">
+      <Finder />
+    </div>
+
+    <div class="hero__actions" data-reveal style="--i:3">
+      <span class="hero__arrow" data-cursor-parallax="40" aria-hidden="true">
+        <Icon name="arrow-chunky" size={96} />
+      </span>
+      <Cta label="Get Started" href="/enquiry/" class="hero__cta" />
+      <a href={phone.href} class="hero__call" aria-label={`Call a broker on ${phone.display}`}>
+        <Icon name="phone" size={18} stroke={3} />
+        Call {phone.display}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 2;          /* lets the finder panel overlap the next section */
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: max(100svh, 720px);
+    padding-top: clamp(118px, 14vh, 140px);
+    padding-bottom: clamp(56px, 8vh, 96px);
+    background: var(--pi-1000);
+    color: var(--c-white);
+  }
+
+  /* ---- Video ---- */
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;   /* clips the video, not the finder panel */
+  }
+  .hero__video {
+    /* Insets, not a percentage margin: top/bottom resolve against height,
+       so the 6% overhang is real on every aspect and the scroll parallax
+       (about +/-10px) never shows an edge. */
+    position: absolute;
+    top: -6%;
+    left: 0;
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    object-position: 50% 40%;
+    will-change: transform;
+  }
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-scrim);
+  }
+
+  /* ---- Copy ---- */
+  .hero__inner {
+    position: relative;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero__title {
+    max-width: 1040px;
+    margin-inline: auto;
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: clamp(40px, 6.11vw, 88px);
+    line-height: 1.26;          /* 111 / 88 */
+    letter-spacing: -0.04em;    /* -3.52px at 88 */
+    color: var(--c-white);
+    text-wrap: balance;
+  }
+  .hero__title .line { display: block; }
+  .hero__title em { font-style: normal; color: var(--pi-500); }
+
+  .hero__lede {
+    max-width: 812px;
+    margin: clamp(18px, 2.4vw, 34px) auto 0;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: clamp(17px, 1.67vw, 24px);
+    line-height: 1.4;
+    color: var(--c-white);
+    text-wrap: pretty;
+  }
+
+  /* Above the CTA row so the open results panel paints over it */
+  .hero__finder {
+    position: relative;
+    z-index: 5;
+    margin-top: clamp(28px, 2.8vw, 40px);
+  }
+
+  /* ---- Actions: Figma frame with an 8px backdrop blur, no fill ---- */
+  .hero__actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: fit-content;
+    max-width: 100%;
+    margin: clamp(24px, 2.8vw, 40px) auto 0;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  :global(.hero__cta) { min-width: 216px; }
+
+  .hero__call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 235px;
+    height: 50px;
+    padding: 0 20px;
+    border: 1.5px solid var(--hero-button-line);
+    border-radius: var(--radius-cta);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16.5px;
+    line-height: 24px;
+    color: var(--pi-200);
+    white-space: nowrap;
+    transition: border-color var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+  .hero__call:hover,
+  .hero__call:focus-visible {
+    border-color: var(--pi-300);
+    color: var(--c-white);
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Off the row's left edge, as in the frame: 65px clear of it, sitting
+     30px above its foot so the tip points up past the Get Started button */
+  .hero__arrow {
+    position: absolute;
+    right: calc(100% + clamp(28px, 4.5vw, 65px));
+    bottom: 30px;
+    display: block;
+    /* Sized here, not by the svg: sitting left of its containing block it
+       has no available width, and the global svg max-width:100% would then
+       shrink-to-fit it down to nothing. */
+    width: clamp(64px, 6.7vw, 96px);
+    aspect-ratio: 1;
+    color: var(--pi-500);
+    pointer-events: none;
+    will-change: transform;
+  }
+  .hero__arrow :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  @media (max-width: 900px) {
+    .hero__arrow { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero { align-items: flex-start; padding-top: 112px; }
+    .hero__title .line { display: inline; }
+    .hero__actions {
+      width: 100%;
+      padding: 0;
+      flex-direction: column;
+      align-items: stretch;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    :global(.hero__cta), .hero__call { width: 100%; min-width: 0; }
+    :global(.hero__cta) { --cta-rest: var(--cta-rest-wide); }
+  }
+</style>

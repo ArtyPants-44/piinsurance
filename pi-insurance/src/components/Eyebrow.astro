@@ -1,0 +1,15 @@
+---
+/* Section eyebrow lockup, per the Simple Insurance treatment:
+   wide-tracked uppercase in ink, with a quarter disc and dot to the
+   right. Colours come from the surface class, so the same markup
+   works on light and dark sections. */
+const { class: cls = "", ...rest } = Astro.props;
+---
+
+<p class:list={["eyebrow", cls]} {...rest}>
+  <span class="eyebrow__text"><slot /></span>
+  <svg class="eyebrow__mark" viewBox="0 0 170 81" fill="none" aria-hidden="true" focusable="false">
+    <path class="eyebrow__disc" d="M0 81V0A81 81 0 0 1 81 81Z" fill="var(--eyebrow-disc)" />
+    <circle class="eyebrow__dot" cx="129.5" cy="40.5" r="40.5" fill="var(--eyebrow-dot)" />
+  </svg>
+</p>

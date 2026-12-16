@@ -1,0 +1,15 @@
+{
+  "name": "pi-insurance",
+  "version": "1.0.0",
+  "description": "PI Insurance \u2014 a Simple Insurance sub-brand",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.3.1"
+  },
+  "private": true,
+  "type": "module"
+}

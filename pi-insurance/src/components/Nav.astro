@@ -1,0 +1,249 @@
+---
+import Brand from "./Brand.astro";
+import Cta from "./Cta.astro";
+import { nav, phone } from "../data/content.js";
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__bar">
+    <div class="nav__pill">
+      <button
+        class="nav__toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="nav-panel"
+        aria-label="Open menu"
+        type="button"
+      >
+        <span class="nav__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+
+      <a href="#top" class="nav__logo" aria-label="PI Insurance — home">
+        <span class="nav__logo-lockup"><Brand variant="lockup" height={40} /></span>
+        <span class="nav__logo-lockup nav__logo-lockup--light">
+          <Brand variant="lockup" tone="light" height={40} />
+        </span>
+        <span class="nav__logo-stacked"><Brand variant="stacked" height={40} /></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        {nav.map((l) => (
+          <a href={l.href} class="nav__link">{l.label}</a>
+        ))}
+      </nav>
+
+      <div class="nav__actions">
+        <Cta label="Get Started" href="/enquiry/" class="nav__cta" />
+      </div>
+    </div>
+  </div>
+
+  <div class="nav__panel" id="nav-panel" data-nav-panel>
+    <nav class="nav__panel-links" aria-label="Mobile">
+      {nav.map((l) => (
+        <a href={l.href} class="nav__panel-link">{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="nav__panel-foot">
+      <a href={phone.href} class="nav__panel-phone">{phone.display}</a>
+      <Cta label="Get Started" href="/enquiry/" class="nav__panel-cta" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 20px 0 auto 0;   /* frame: 20px from the top */
+    z-index: 100;
+    transition: inset var(--dur-mid) var(--ease-out);
+  }
+  .nav.is-stuck { inset: 8px 0 auto 0; }
+  .nav__bar { position: relative; z-index: 2; }
+
+  .nav__pill {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 1128px;
+    margin-inline: auto;
+    padding: 12px;
+    border-radius: var(--radius-nav);
+    background: var(--c-white);
+    box-shadow: 0 2px 10px -4px rgba(10, 14, 36, 0.18);
+    transition: background var(--dur-mid) var(--ease-out),
+                box-shadow var(--dur-mid) var(--ease-out);
+  }
+  .nav.is-stuck .nav__pill {
+    box-shadow: 0 14px 40px -18px rgba(10, 14, 36, 0.5);
+  }
+  .nav.is-open .nav__pill {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .nav__logo { display: flex; align-items: center; flex: none; padding-left: 4px; }
+  .nav__logo-lockup--light,
+  .nav__logo-stacked { display: none; }
+
+  /* ---- Burger / close ---- */
+  .nav__toggle {
+    display: none;
+    padding: 8px 6px;
+    border: 0;
+    background: transparent;
+    color: var(--pi-900);
+    cursor: pointer;
+    transition: color var(--dur-mid) var(--ease-out);
+  }
+  .nav.is-open .nav__toggle { color: var(--c-white); }
+
+  .nav__bars { display: block; position: relative; width: 26px; height: 16px; }
+  .nav__bars span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: top 260ms var(--ease-out) 200ms,
+                transform 260ms var(--ease-out) 0ms;
+  }
+  .nav__bars span:first-child { top: 1.5px; }
+  .nav__bars span:last-child { top: 12px; }
+  .nav.is-open .nav__bars span {
+    transition: top 260ms var(--ease-out) 0ms,
+                transform 260ms var(--ease-out) 200ms;
+    top: 6.75px;
+  }
+  .nav.is-open .nav__bars span:first-child { transform: rotate(45deg); }
+  .nav.is-open .nav__bars span:last-child { transform: rotate(-45deg); }
+
+  /* ---- Desktop links ---- */
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--nav-gap);
+    margin-inline: auto;
+    padding-top: 6px;   /* frame sits the labels just below centre, on their underline */
+  }
+  .nav__link {
+    position: relative;
+    font-family: var(--font-primary);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--simple-ink);
+    padding-block: 4px 6px;
+    white-space: nowrap;
+  }
+  .nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%; height: 2px;
+    background: var(--simple-ink);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    /* Figma: hover → underline, Smart Animate, ease-out, 300ms */
+    transition: transform 300ms cubic-bezier(0, 0, 0.58, 1),
+                opacity 300ms cubic-bezier(0, 0, 0.58, 1);
+  }
+  .nav__link:hover::after,
+  .nav__link:focus-visible::after { transform: scaleX(1); opacity: 1; }
+
+  .nav__actions { display: flex; align-items: center; gap: 14px; flex: none; }
+
+
+  :global(.nav__cta) { min-width: 155px; padding: 8.5px 14px; }
+
+  /* ---- Panel ---- */
+  .nav__panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 108px var(--gutter) calc(28px + env(safe-area-inset-bottom, 0px));
+    background: var(--pi-950);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-mid) var(--ease-out);
+  }
+  .nav__panel.is-open { opacity: 1; pointer-events: auto; }
+
+  .nav__panel-links {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 3vh, 26px);
+  }
+  .nav__panel-link {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: clamp(26px, 7vw, 36px);
+    letter-spacing: -0.02em;
+    color: var(--c-white);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  }
+  .nav__panel.is-open .nav__panel-link { opacity: 1; transform: none; }
+  .nav__panel.is-open .nav__panel-link:nth-child(1) { transition-delay: 120ms; }
+  .nav__panel.is-open .nav__panel-link:nth-child(2) { transition-delay: 180ms; }
+  .nav__panel.is-open .nav__panel-link:nth-child(3) { transition-delay: 240ms; }
+  .nav__panel.is-open .nav__panel-link:nth-child(4) { transition-delay: 300ms; }
+  .nav__panel.is-open .nav__panel-link:nth-child(5) { transition-delay: 360ms; }
+
+  .nav__panel-foot {
+    display: grid;
+    gap: clamp(24px, 4vh, 36px);
+    justify-items: center;
+  }
+  .nav__panel-phone {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+    color: var(--pi-400);
+  }
+  :global(.nav__panel-cta) {
+    --cta-rest: var(--cta-rest-wide);
+    width: 100%;
+    padding-block: 18px;
+    border-radius: var(--radius-cta);
+  }
+
+  /* ---- Mobile layout: burger | mark | CTA ---- */
+  @media (max-width: 1140px) {
+    .nav__links { display: none; }
+    .nav__toggle { display: block; }
+
+    .nav__pill {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 8px 8px 12px;
+    }
+    .nav__toggle { justify-self: start; }
+    .nav__logo { justify-self: center; }
+    .nav__actions { justify-self: end; }
+
+    .nav__logo-lockup { display: none; }
+    .nav__logo-stacked { display: block; }
+    .nav.is-open .nav__logo-stacked { display: none; }
+    .nav.is-open .nav__logo-lockup--light { display: block; }
+
+    :global(.nav__cta) { min-width: 0; padding: 8.5px 14px; font-size: 15px; }
+    .nav.is-open :global(.nav__cta) { display: none; }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav__panel-link { opacity: 1; transform: none; }
+  }
+</style>

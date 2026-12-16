@@ -1,0 +1,188 @@
+---
+import Brand from "./Brand.astro";
+import { footerLinks, phone } from "../data/content.js";
+const year = new Date().getFullYear();
+---
+
+<footer class="ft surface-ink">
+  <span class="ft__pattern" aria-hidden="true"></span>
+
+  <div class="container ft__inner">
+    <div class="ft__top">
+      <div class="ft__intro">
+        <Brand variant="lockup" tone="light" height={48} />
+        <p class="ft__blurb">
+          Professional indemnity insurance for Australian professionals,
+          arranged by an insurance broker at Simple Insurance.
+          Call <a href={phone.href}>{phone.display}</a>.
+        </p>
+      </div>
+
+      <div class="ft__cols">
+        {Object.entries(footerLinks).map(([heading, links]) => (
+          <nav class="ft__col" aria-label={heading}>
+            <h2 class="ft__col-head">{heading}</h2>
+            <ul>
+              {links.map((l) => (
+                <li><a href={l.href} class="ft__link">{l.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    </div>
+
+    <!-- Regulatory disclosures — carried over verbatim from the live site.
+         Do not edit without compliance sign-off. -->
+    <div class="ft__legal">
+      <p>
+        <strong>General advice warning.</strong> General advice only. It doesn't
+        take into account your objectives, financial situation or needs.
+        Consider whether it's right for you. Read the policy wording, and the
+        PDS and TMD where one applies, before you decide.
+      </p>
+      <p>
+        Policy limits, exclusions, and conditions apply. Please refer to the
+        policy wording for the full terms of cover.
+      </p>
+      <p>
+        The services referenced on this site are provided by
+        <a href="https://simpleinsurance.com.au">Simple Insurance Pty Ltd</a>
+        (ABN 23 698 844 450), a Corporate Authorised Representative
+        (CAR No. 1322141) of Metrix Connect Pty Ltd
+        (ABN 23 635 286 136, AFSL 525491).
+      </p>
+    </div>
+
+    <div class="ft__sign">
+      <p class="ft__tagline" data-reveal>
+        Cover that<br />knows your work
+      </p>
+      <p class="ft__copy">©{year} PI Insurance</p>
+    </div>
+  </div>
+
+  <div class="ft__bars" aria-hidden="true"><span></span><span></span></div>
+</footer>
+
+<style>
+  .ft {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: clamp(56px, 7vw, 92px);
+  }
+
+  /* Quarter-disc field, from the PI pattern library */
+  .ft__pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Crect width='104' height='104' fill='none' stroke='%238fa4ff' stroke-opacity='0.04'/%3E%3Cpath d='M0 104 A104 104 0 0 1 104 0 L104 104 Z' fill='%238fa4ff' fill-opacity='0.028'/%3E%3C/svg%3E");
+    background-size: 104px 104px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+  }
+
+  .ft__inner { position: relative; }
+
+  .ft__top {
+    display: grid;
+    grid-template-columns: 0.9fr 1.6fr;
+    gap: clamp(32px, 5vw, 72px);
+  }
+  .ft__intro { display: grid; gap: 20px; align-content: start; }
+  .ft__blurb {
+    max-width: 34ch;
+    font-size: var(--size-body-sm);
+    line-height: 1.65;
+    color: var(--pi-250);
+  }
+  .ft__blurb a {
+    color: var(--c-white);
+    font-weight: 600;
+    box-shadow: inset 0 -1px 0 0 var(--pi-400);
+  }
+
+  .ft__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 44px);
+  }
+  .ft__col-head {
+    margin: 0 0 16px;
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--pi-400);
+  }
+  .ft__col ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .ft__link {
+    position: relative;
+    font-size: var(--size-body-sm);
+    color: var(--pi-150);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .ft__link::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -3px;
+    width: 100%; height: 1px;
+    background: var(--pi-400);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-mid) var(--ease-out);
+  }
+  .ft__link:hover { color: var(--c-white); }
+  .ft__link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .ft__legal {
+    display: grid;
+    gap: 12px;
+    max-width: 82ch;
+    margin-top: clamp(44px, 5vw, 68px);
+    padding-top: clamp(24px, 3vw, 34px);
+    border-top: 1px solid rgba(174, 191, 255, 0.14);
+    font-size: 12px;
+    line-height: 1.65;
+    color: rgba(201, 213, 255, 0.58);
+  }
+  .ft__legal strong { color: rgba(201, 213, 255, 0.85); }
+  .ft__legal a {
+    color: var(--pi-300);
+    box-shadow: inset 0 -1px 0 0 currentColor;
+  }
+
+  .ft__sign {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: clamp(56px, 9vw, 120px);
+    padding-bottom: clamp(36px, 4vw, 56px);
+  }
+  .ft__tagline {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: var(--pi-200);
+  }
+  .ft__copy { font-size: 12px; color: var(--pi-300); }
+
+  .ft__bars { display: grid; }
+  .ft__bars span { height: 16px; display: block; }
+  .ft__bars span:first-child { background: var(--pi-400); }
+  .ft__bars span:last-child { background: var(--pi-500); }
+
+  @media (max-width: 960px) {
+    .ft__top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .ft__cols { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
